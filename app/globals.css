@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@import "./little-pages.css";
+
+/*
+  Nest wears the Little Pages design system: a scrapbook a grandparent would keep,
+  built with the discipline of an app. Values below are copied exactly from the
+  system's tokens.json (Daylight = light, Night feed = dark).
+*/
+:root {
+  --paper: #fbf6ec;
+  --paper-raised: #ffffff;
+  --kraft: #e9dcc4;
+  --mat: #ffffff;
+  --on-mat: #2d2a32;
+  --ink: #2d2a32;
+  --ink-muted: #6b6470;
+  --line: #e4d9c6;
+  --edge: #2d2a32;
+  --coral: #ff6b4a;
+  --coral-ink: #c2401f;
+  --coral-soft: #ffd9cc;
+  --sunny: #ffc94a;
+  --sunny-soft: #ffefc2;
+  --sprout: #6cc8a1;
+  --sprout-soft: #d3f1e3;
+  --sky: #7cb8ff;
+  --sky-soft: #dbeaff;
+  --bubblegum: #ff9ec4;
+  --bubblegum-soft: #ffe0ec;
+  --on-color: #2d2a32;
+  --danger: #b3261e;
+  --focus: #2f6fdb;
+
+  --shadow-hard: 3px 3px 0 #2d2a32;
+  --shadow-paper: 0 1px 0 rgba(45, 42, 50, 0.06), 0 8px 18px -8px rgba(45, 42, 50, 0.28);
+  --shadow-sticker: 0 2px 0 rgba(45, 42, 50, 0.14), 0 3px 8px rgba(45, 42, 50, 0.12);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --tilt-left: -2deg;
+  --tilt-right: 1.5deg;
+  --tilt-sticker: -6deg;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-squish: cubic-bezier(0.5, 1.8, 0.4, 0.8);
+  --ease-page: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-instant: 90ms;
+  --duration-quick: 140ms;
+  --duration-exit: 200ms;
+  --duration-place: 320ms;
+  --duration-turn: 560ms;
+  --duration-celebrate: 900ms;
+  --stagger-step: 40ms;
+
+  --scrim: rgba(45, 42, 50, 0.32);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1f1b17;
+    --paper-raised: #2a2520;
+    --kraft: #3a322a;
+    --mat: #efe7da;
+    --on-mat: #2d2a32;
+    --ink: #f4eee4;
+    --ink-muted: #b9b0a6;
+    --line: #3d362f;
+    --edge: #f4eee4;
+    --coral: #ff7a5c;
+    --coral-ink: #ff8a6e;
+    --coral-soft: #4a2a22;
+    --sunny: #f2bb3d;
+    --sunny-soft: #47391a;
+    --sprout: #5fb893;
+    --sprout-soft: #1d3d30;
+    --sky: #6fa8ef;
+    --sky-soft: #1e2f47;
+    --bubblegum: #f08db5;
+    --bubblegum-soft: #47253a;
+    --on-color: #2d2a32;
+    --danger: #ff8a80;
+    --focus: #9cc6ff;
+
+    --shadow-hard: 3px 3px 0 rgba(0, 0, 0, 0.7);
+    --shadow-paper: 0 1px 0 rgba(0, 0, 0, 0.3), 0 10px 22px -8px rgba(0, 0, 0, 0.6);
+    --shadow-sticker: 0 2px 0 rgba(0, 0, 0, 0.4), 0 3px 8px rgba(0, 0, 0, 0.4);
+
+    --scrim: rgba(0, 0, 0, 0.56);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-kraft: var(--kraft);
+  --color-mat: var(--mat);
+  --color-on-mat: var(--on-mat);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-coral: var(--coral);
+  --color-coral-ink: var(--coral-ink);
+  --color-coral-soft: var(--coral-soft);
+  --color-sunny: var(--sunny);
+  --color-sunny-soft: var(--sunny-soft);
+  --color-sprout: var(--sprout);
+  --color-sprout-soft: var(--sprout-soft);
+  --color-sky: var(--sky);
+  --color-sky-soft: var(--sky-soft);
+  --color-bubblegum: var(--bubblegum);
+  --color-bubblegum-soft: var(--bubblegum-soft);
+  --color-on-color: var(--on-color);
+  --color-danger: var(--danger);
+  --font-display: var(--font-fredoka), "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Segoe Print", "Bradley Hand", cursive;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-hard: var(--shadow-hard);
+  --shadow-paper: var(--shadow-paper);
+  --shadow-sticker: var(--shadow-sticker);
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  /* App chrome isn't selectable, like a native app. Captions and comments opt back in. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.selectable,
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+img,
+video {
+  -webkit-user-drag: none;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Keyboard focus: 3px focus ring, 2px offset, on every interactive element. */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.pt-safe { padding-top: env(safe-area-inset-top); }
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+.pb-tabbar { padding-bottom: calc(env(safe-area-inset-bottom) + 84px); }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Type scale from tokens.json. */
+.t-display-xl { font: 600 56px/60px var(--font-display); letter-spacing: -0.5px; }
+.t-display-lg { font: 600 40px/44px var(--font-display); letter-spacing: -0.25px; }
+.t-title { font: 600 28px/34px var(--font-display); }
+.t-heading { font: 500 20px/26px var(--font-display); }
+.t-body-lg { font: 400 17px/26px var(--font-sans); }
+.t-body { font: 400 15px/22px var(--font-sans); }
+.t-label { font: 600 13px/18px var(--font-sans); letter-spacing: 0.2px; }
+.t-meta { font: 500 12px/16px var(--font-sans); letter-spacing: 0.4px; text-transform: uppercase; }
+.t-hand-lg { font: 600 30px/32px var(--font-hand); }
+.t-hand { font: 500 22px/26px var(--font-hand); }

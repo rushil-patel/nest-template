@@ -1,0 +1,272 @@
+/* Little Pages components — copied from the design system's components/bundle.css.
+   Left out: the Google Fonts @import (next/font self-hosts them), the body rule and preview helpers. */
+
+
+
+/* Button — flat with a crisp 1.5px edge that fades in toward the bottom: the top edge melts into the fill, the lower edge darkens (light from above) */
+.lp-btn { display: inline-flex; align-items: center; gap: var(--space-2); font: 600 15px/20px var(--font-sans); letter-spacing: .1px; --btn-fill: var(--paper-raised); --btn-top: var(--ink-muted); --btn-bot: var(--edge); border: 1.5px solid transparent; border-radius: var(--radius-md); color: var(--ink); background-color: transparent; background-image: linear-gradient(var(--btn-fill), var(--btn-fill)), linear-gradient(180deg, var(--btn-top) 45%, var(--btn-bot)); background-origin: border-box; background-clip: padding-box, border-box; background-repeat: no-repeat; cursor: pointer; transition: transform var(--duration-quick) var(--ease-bounce), filter var(--duration-instant) ease; }
+.lp-btn--md { height: 48px; padding: 0 var(--space-6); }
+.lp-btn--sm { height: 36px; padding: 0 var(--space-4); font-size: 13px; border-radius: var(--radius-sm); }
+.lp-btn--primary { --btn-fill: var(--coral); --btn-top: var(--coral); --btn-bot: color-mix(in srgb, var(--coral) 62%, #3a1000); color: var(--on-color); }
+.lp-btn--sunny { --btn-fill: var(--sunny); --btn-top: var(--sunny); --btn-bot: color-mix(in srgb, var(--sunny) 62%, #3a1000); color: var(--on-color); }
+.lp-btn--ghost { background-image: none; color: var(--coral-ink); }
+.lp-btn:hover { filter: brightness(.95); }
+.lp-btn:active { transform: scale(.96); }
+.lp-btn--ghost:hover, .lp-btn--ghost:active { transform: none; filter: none; text-decoration: underline; text-underline-offset: 4px; }
+.lp-btn:focus-visible, .lp-tag:focus-visible, .lp-note__area:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.lp-btn:disabled { opacity: .45; cursor: not-allowed; transform: none; filter: none; }
+.lp-btn__icon { display: inline-flex; font-size: 18px; line-height: 1; }
+
+/* Washi tape — translucent, torn-ish ends via clip-path */
+.lp-tape { display: inline-block; height: 26px; transform: rotate(var(--lp-tilt, 0deg)); transform-origin: left center; opacity: .82; border-radius: var(--radius-xs); clip-path: polygon(0 8%, 4% 0, 96% 6%, 100% 0, 98% 50%, 100% 100%, 95% 92%, 3% 100%, 0 94%, 2% 50%); }
+.lp-tape--coral { --tape: var(--coral-soft); --tape-strong: var(--coral); }
+.lp-tape--sunny { --tape: var(--sunny-soft); --tape-strong: var(--sunny); }
+.lp-tape--sprout { --tape: var(--sprout-soft); --tape-strong: var(--sprout); }
+.lp-tape--sky { --tape: var(--sky-soft); --tape-strong: var(--sky); }
+.lp-tape--bubblegum { --tape: var(--bubblegum-soft); --tape-strong: var(--bubblegum); }
+.lp-tape--plain { background: var(--tape-strong); opacity: .6; }
+.lp-tape--stripe { background: repeating-linear-gradient(-45deg, var(--tape) 0 6px, var(--tape-strong) 6px 12px); }
+.lp-tape--dots { background-color: var(--tape); background-image: radial-gradient(var(--tape-strong) 2.5px, transparent 3px); background-size: 12px 12px; }
+.lp-tape--grid { background-color: var(--tape); background-image: linear-gradient(var(--tape-strong) 1px, transparent 1px), linear-gradient(90deg, var(--tape-strong) 1px, transparent 1px); background-size: 8px 8px; }
+
+/* PhotoCard — a polaroid print taped to the page */
+.lp-photo { position: relative; margin: 0; padding: var(--space-3) var(--space-3) 0; background: var(--mat); border-radius: var(--radius-xs); box-shadow: var(--shadow-paper); box-sizing: border-box; transform: rotate(var(--lp-tilt, 0deg)); transition: transform var(--duration-place) var(--ease-bounce); }
+.lp-photo__tape { position: absolute; top: -12px; left: 50%; margin-left: -42px; z-index: 1; }
+.lp-photo__img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 2px; }
+.lp-photo__empty { position: relative; overflow: hidden; background: var(--sky-soft); }
+.lp-photo__sun { position: absolute; width: 28%; aspect-ratio: 1; right: 16%; top: 16%; border-radius: 50%; background: var(--sunny); }
+.lp-photo__hill { position: absolute; width: 130%; aspect-ratio: 1; left: -15%; top: 62%; border-radius: 50%; background: var(--sprout); }
+.lp-photo__cap { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); padding: var(--space-2) var(--space-1) var(--space-3); color: var(--on-mat); }
+.lp-photo__text { font: 500 22px/26px var(--font-hand); }
+.lp-photo__date { font: 500 12px/16px var(--font-sans); letter-spacing: .4px; text-transform: uppercase; opacity: .7; white-space: nowrap; }
+
+/* Sticker — die-cut: thick mat-coloured border + tight shadow */
+.lp-sticker { display: inline-flex; align-items: center; justify-content: center; text-align: center; font: 600 22px/22px var(--font-hand); color: var(--on-color); border: 4px solid var(--mat); box-shadow: var(--shadow-sticker); transform: rotate(var(--lp-tilt, 0deg)); }
+.lp-sticker--round { width: 96px; height: 96px; border-radius: 50%; padding: var(--space-2); box-sizing: border-box; }
+.lp-sticker--pill { padding: var(--space-2) var(--space-4); border-radius: var(--radius-pill); }
+.lp-sticker--burst { width: 104px; height: 104px; padding: var(--space-4); box-sizing: border-box; border: 0; clip-path: polygon(50% 0,61% 12%,77% 6%,80% 22%,96% 26%,90% 41%,100% 54%,88% 64%,92% 80%,76% 82%,70% 97%,56% 89%,44% 100%,34% 87%,18% 93%,16% 77%,2% 70%,10% 56%,0 43%,13% 33%,9% 17%,25% 16%,31% 2%,44% 10%); }
+.lp-sticker--coral { background: var(--coral); }
+.lp-sticker--sunny { background: var(--sunny); }
+.lp-sticker--sprout { background: var(--sprout); }
+.lp-sticker--sky { background: var(--sky); }
+.lp-sticker--bubblegum { background: var(--bubblegum); }
+
+/* Tag */
+.lp-tag { display: inline-flex; align-items: center; gap: var(--space-1); height: 30px; padding: 0 var(--space-3); border-radius: var(--radius-pill); font: 600 13px/18px var(--font-sans); letter-spacing: .2px; color: var(--ink); background: var(--paper-raised); border: 2px solid transparent; transition: border-color var(--duration-instant) ease, box-shadow var(--duration-quick) var(--ease-bounce), transform var(--duration-quick) var(--ease-bounce); }
+button.lp-tag:active { transform: scale(.94); }
+button.lp-tag { cursor: pointer; }
+.lp-tag--neutral { border-color: var(--line); }
+.lp-tag--coral { background: var(--coral-soft); }
+.lp-tag--sunny { background: var(--sunny-soft); }
+.lp-tag--sprout { background: var(--sprout-soft); }
+.lp-tag--sky { background: var(--sky-soft); }
+.lp-tag--bubblegum { background: var(--bubblegum-soft); }
+.lp-tag.is-selected { border-color: var(--edge); box-shadow: 2px 2px 0 var(--edge); }
+
+/* AgeCounter */
+.lp-age { display: inline-flex; flex-direction: column; gap: var(--space-1); }
+.lp-age__row { display: flex; align-items: baseline; gap: var(--space-2); }
+.lp-age__num { font: 600 72px/72px var(--font-display); letter-spacing: -1px; color: var(--ink); }
+.lp-age__unit { font: 500 20px/26px var(--font-display); color: var(--ink-muted); }
+.lp-age__note { font: 600 26px/28px var(--font-hand); color: var(--coral-ink); transform: rotate(var(--tilt-left)); transform-origin: left; }
+
+/* NoteField — lined paper */
+.lp-note { display: flex; flex-direction: column; gap: var(--space-2); width: 100%; max-width: 420px; }
+.lp-note__label { font: 600 13px/18px var(--font-sans); letter-spacing: .2px; color: var(--ink); }
+.lp-note__area { font: 400 17px/28px var(--font-sans); color: var(--ink); resize: vertical; padding: 6px var(--space-4) 0; background-color: var(--paper-raised); background-image: repeating-linear-gradient(transparent 0 27px, var(--line) 27px 28px); background-position: 0 6px; background-attachment: local; border: 2px solid var(--edge); border-radius: var(--radius-sm); box-sizing: border-box; }
+.lp-note__area::placeholder { color: var(--ink-muted); }
+.lp-note__hint { font: 500 12px/16px var(--font-sans); color: var(--ink-muted); }
+
+
+/* BottomNav */
+.lp-nav { display: flex; align-items: flex-end; gap: var(--space-1); padding: var(--space-2) var(--space-2) calc(var(--space-2) + env(safe-area-inset-bottom, 0px)); background: var(--paper-raised); border: 2px solid var(--edge); border-bottom: 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-sizing: border-box; }
+.lp-nav__tab { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 56px; padding: var(--space-1) 0; background: none; border: 0; border-radius: var(--radius-md); color: var(--ink-muted); font: 600 12px/16px var(--font-sans); letter-spacing: .2px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.lp-nav__icon { display: grid; place-items: center; width: 56px; height: 32px; border-radius: var(--radius-pill); transition: background-color var(--duration-quick) var(--ease-out), transform var(--duration-quick) var(--ease-bounce); }
+.lp-nav__icon svg { width: 24px; height: 24px; display: block; }
+.lp-nav__tab.is-active { color: var(--ink); }
+.lp-nav__tab.is-active .lp-nav__icon { background: var(--coral-soft); transform: rotate(var(--tilt-left)); }
+.lp-nav__tab:active .lp-nav__icon { transform: scale(.92); }
+.lp-nav__action { flex: 0 0 auto; display: grid; place-items: center; width: 60px; height: 60px; margin: -30px var(--space-2) var(--space-2); border-radius: 50%; color: var(--on-color); --btn-fill: var(--coral); border: 1.5px solid transparent; background-image: linear-gradient(var(--btn-fill), var(--btn-fill)), linear-gradient(180deg, var(--coral) 45%, color-mix(in srgb, var(--coral) 62%, #3a1000)); background-origin: border-box; background-clip: padding-box, border-box; background-repeat: no-repeat; cursor: pointer; font: 600 28px/1 var(--font-display); transition: transform var(--duration-quick) var(--ease-bounce), filter var(--duration-instant) ease; }
+.lp-nav__action:hover { filter: brightness(.95); }
+.lp-nav__action svg { width: 28px; height: 28px; display: block; }
+.lp-nav__action:active { transform: scale(.94); }
+.lp-nav__tab:focus-visible, .lp-nav__action:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* Sheet */
+.lp-sheet-layer { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+.lp-sheet__scrim { position: absolute; inset: 0; background: var(--scrim); animation: lp-fade var(--duration-place) var(--ease-out) both; }
+.lp-sheet { position: relative; width: 100%; max-width: 560px; max-height: 88vh; overflow: auto; box-sizing: border-box; padding: var(--space-12) var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom, 0px)); background: var(--paper-raised); color: var(--ink); border: 2px solid var(--edge); border-bottom: 0; border-radius: var(--radius-lg) var(--radius-lg) 0 0; box-shadow: var(--shadow-paper); outline: none; animation: lp-sheet var(--duration-place) var(--ease-out) both; }
+.lp-sheet__tape { position: absolute; top: var(--space-4); left: 50%; margin-left: -32px; }
+.lp-sheet__title { margin: 0 0 var(--space-4); font: 600 28px/34px var(--font-display); color: var(--ink); }
+.lp-sheet__footer { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: flex-end; align-items: center; margin-top: var(--space-6); }
+.is-closing .lp-sheet { animation: lp-sheet-out var(--duration-exit) var(--ease-in) both; }
+.is-closing .lp-sheet__scrim { animation: lp-fade-out var(--duration-exit) var(--ease-in) both; }
+
+/* EmptyState */
+.lp-empty { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 300px; margin: 0 auto; padding: var(--space-6) var(--space-4); }
+.lp-empty__art { position: relative; width: 176px; height: 136px; margin-bottom: var(--space-6); }
+.lp-empty__slot { position: absolute; top: 16px; width: 88px; height: 104px; box-sizing: border-box; border: 2px dashed var(--ink-muted); border-radius: var(--radius-xs); background: var(--paper-raised); }
+.lp-empty__slot--a { left: 18px; transform: rotate(var(--tilt-left)); }
+.lp-empty__slot--b { left: 72px; top: 10px; transform: rotate(var(--tilt-right)); }
+.lp-empty__tape { position: absolute; top: -12px; left: 50%; margin-left: -28px; }
+.lp-empty__scrap { position: absolute; left: 22px; top: 16px; width: 132px; height: 108px; border-radius: var(--radius-xs); background-color: var(--paper-raised); background-image: repeating-linear-gradient(transparent 0 19px, var(--line) 19px 20px); background-position: 0 18px; box-shadow: var(--shadow-sticker); transform: rotate(var(--tilt-right)); }
+.lp-empty__badge { position: absolute; left: 36px; top: 12px; width: 104px; height: 104px; box-sizing: border-box; display: grid; place-items: center; border: 3px dashed var(--ink-muted); border-radius: 50%; font: 600 48px/1 var(--font-hand); color: var(--ink-muted); transform: rotate(var(--tilt-sticker)); }
+.lp-empty__title { margin: 0; font: 500 20px/26px var(--font-display); color: var(--ink); }
+.lp-empty__body { margin: var(--space-2) 0 0; font: 400 15px/22px var(--font-sans); color: var(--ink-muted); }
+.lp-empty__action { margin-top: var(--space-6); }
+
+/* ───────── Motion ───────── paper that drops, slaps, presses and turns */
+@keyframes lp-drop {
+  0%   { opacity: 0; transform: translateY(-32px) rotate(calc(var(--lp-tilt, 0deg) + 8deg)) scale(1.06); box-shadow: 0 24px 32px -12px rgba(45, 42, 50, .35); }
+  50%  { opacity: 1; }
+  100% { transform: translateY(0) rotate(var(--lp-tilt, 0deg)) scale(1); }
+}
+@keyframes lp-slap {
+  0%   { opacity: 0; transform: rotate(calc(var(--lp-tilt, 0deg) - 16deg)) scale(1.45); }
+  30%  { opacity: 1; }
+  100% { transform: rotate(var(--lp-tilt, 0deg)) scale(1); }
+}
+@keyframes lp-tape {
+  0%   { opacity: 0; transform: rotate(var(--lp-tilt, 0deg)) scaleX(0); }
+  30%  { opacity: .82; }
+  100% { transform: rotate(var(--lp-tilt, 0deg)) scaleX(1); }
+}
+@keyframes lp-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes lp-sheet { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes lp-sheet-out { from { transform: none; } to { transform: translateY(100%); } }
+@keyframes lp-turn-fwd { from { transform: rotateY(-80deg); } to { transform: none; } }
+@keyframes lp-turn-back { from { transform: rotateY(80deg); } to { transform: none; } }
+@keyframes lp-turn-shade { from { opacity: .35; } to { opacity: 0; } }
+@keyframes lp-burst {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(.3) rotate(0deg); }
+  65%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 14px)) scale(1) rotate(var(--r)); }
+}
+@keyframes lp-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lp-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+.lp-anim-drop { animation: lp-drop var(--duration-place) var(--ease-bounce) both; }
+.lp-anim-drop .lp-photo__tape { animation: lp-tape var(--duration-place) var(--ease-out) both; animation-delay: calc(var(--lp-delay, 0ms) + var(--duration-place) * .6); }
+.lp-anim-slap { animation: lp-slap var(--duration-place) var(--ease-squish) both; }
+.lp-anim-tape { animation: lp-tape var(--duration-place) var(--ease-out) both; }
+.lp-anim-rise { animation: lp-rise var(--duration-place) var(--ease-out) both; }
+.lp-anim-sheet { animation: lp-sheet var(--duration-place) var(--ease-out) both; }
+.lp-anim-sheet-out { animation: lp-sheet-out var(--duration-exit) var(--ease-in) both; }
+
+.lp-stagger__item { animation: lp-rise var(--duration-place) var(--ease-out) both; animation-delay: calc(var(--i, 0) * var(--stagger-step)); }
+
+.lp-turn { perspective: 1600px; }
+.lp-turn__page { position: relative; transform-style: preserve-3d; animation-duration: var(--duration-turn); animation-timing-function: var(--ease-page); animation-fill-mode: both; }
+.lp-turn--forward { transform-origin: left center; animation-name: lp-turn-fwd; }
+.lp-turn--back { transform-origin: right center; animation-name: lp-turn-back; }
+.lp-turn__page::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--ink); pointer-events: none; animation: lp-turn-shade var(--duration-turn) var(--ease-page) both; }
+
+.lp-celebrate { position: relative; display: inline-flex; }
+.lp-burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.lp-burst__piece { position: absolute; left: 0; top: 0; opacity: 0; animation: lp-burst var(--duration-celebrate) var(--ease-out) both; }
+.lp-burst__piece--disc { width: 10px; height: 10px; border-radius: 50%; }
+.lp-burst__piece--pill { width: 16px; height: 6px; border-radius: var(--radius-pill); }
+.lp-burst__piece--coral { background: var(--coral); }
+.lp-burst__piece--sunny { background: var(--sunny); }
+.lp-burst__piece--sprout { background: var(--sprout); }
+.lp-burst__piece--sky { background: var(--sky); }
+.lp-burst__piece--bubblegum { background: var(--bubblegum); }
+
+/* Reduced motion: no travel, no spin, no confetti — a short fade keeps the change noticeable. */
+@media (prefers-reduced-motion: reduce) {
+  .lp-btn, .lp-photo, .lp-tag { transition: none; }
+  .lp-btn:hover, .lp-btn:active { transform: none; }
+  .lp-anim-drop, .lp-anim-slap, .lp-anim-tape, .lp-anim-rise, .lp-anim-sheet, .lp-stagger__item, .lp-turn__page, .lp-anim-drop .lp-photo__tape { animation: lp-fade 120ms linear both; animation-delay: 0ms; }
+  .lp-anim-sheet-out { animation: lp-fade-out 120ms linear both; }
+  .lp-sheet, .lp-sheet__scrim { animation: lp-fade 120ms linear both; }
+  .is-closing .lp-sheet, .is-closing .lp-sheet__scrim { animation: lp-fade-out 120ms linear both; }
+  .lp-nav__icon, .lp-nav__action { transition: none; }
+  .lp-nav__tab:active .lp-nav__icon, .lp-nav__action:active { transform: none; }
+  .lp-turn__page::after, .lp-burst { display: none; }
+}
+
+.lp-kraft { background: var(--kraft); }
+
+/* ───────── Nest additions, built from the same tokens ───────── */
+
+/* Tags are 30px tall; interactive ones get a larger invisible hit area for 48px-ish touch. */
+button.lp-tag { position: relative; }
+button.lp-tag::after { content: ""; position: absolute; inset: -8px -3px; }
+.lp-tag:disabled { opacity: .45; cursor: default; }
+
+/* Text field: same cut-paper edge as NoteField. */
+.lp-field { display: block; }
+.lp-field__label { display: block; margin-bottom: var(--space-2); font: 600 13px/18px var(--font-sans); letter-spacing: .2px; color: var(--ink); }
+.lp-field__input { box-sizing: border-box; width: 100%; height: 48px; padding: 0 var(--space-4); font: 400 17px/24px var(--font-sans); color: var(--ink); background: var(--paper-raised); border: 2px solid var(--edge); border-radius: var(--radius-sm); outline: none; }
+.lp-field__input::placeholder { color: var(--ink-muted); }
+.lp-field__input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.lp-field__input[readonly] { background: transparent; border-color: var(--line); }
+
+/* Danger is text only. */
+.lp-btn--danger { color: var(--danger); }
+.lp-btn--block { display: flex; width: 100%; justify-content: center; }
+
+/* Wordmark: name in Fredoka 600, a small coral tape strip across the top-left of the first letter. */
+.lp-wordmark { position: relative; display: inline-block; font: 600 28px/34px var(--font-display); color: var(--ink); }
+.lp-wordmark .lp-tape { position: absolute; left: -8px; top: 2px; height: 14px; }
+
+/* A print being held: lifts with a deeper paper shadow. */
+.lp-photo--lift { transform: rotate(var(--lp-tilt, 0deg)) scale(1.04); box-shadow: 0 1px 0 rgba(45, 42, 50, .06), 0 18px 30px -10px rgba(45, 42, 50, .4); }
+
+/* Deleting a memory: shrinks to 0.96 and fades, no crumple. */
+@keyframes lp-remove { to { opacity: 0; transform: scale(.96); } }
+.lp-anim-remove { animation: lp-remove var(--duration-exit) var(--ease-in) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-anim-remove { animation: lp-fade 120ms linear reverse both; }
+}
+
+/* Phones keep :hover after a tap; there, only the press changes the button. */
+@media (hover: none) {
+  .lp-btn:hover:not(:active), .lp-nav__action:hover:not(:active) { filter: none; }
+  .lp-btn--ghost:hover:not(:active) { text-decoration: none; }
+}
+
+/* ───────── Opening pile: prints fall into a pile, the bottom one slides out into the feed ───────── */
+.pile { position: fixed; inset: 0; z-index: 60; overflow: hidden; }
+.pile__bg { position: absolute; inset: 0; background: var(--paper); }
+.pile__card {
+  --pile-s: .66;
+  position: absolute; left: 50%; top: 44%;
+  width: calc(min(100vw, 28rem) - 32px);
+  transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(var(--pile-s));
+  animation: pile-drop 460ms var(--ease-bounce) both;
+  animation-delay: calc(var(--i) * 150ms - var(--pile-elapsed, 0ms));
+}
+.pile__card .lp-photo { width: 100%; }
+@keyframes pile-drop {
+  0% { transform: translate(-50%, -50%) translate(var(--dx), calc(var(--dy) - 85vh)) rotate(calc(var(--rot) + 16deg)) scale(calc(var(--pile-s) * 1.08)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pile { display: none; }
+}
+
+/* The BottomNav steps aside while a Sheet is open. */
+body[data-sheet] .nest-nav { display: none; }
+
+/* ───────── Nest's bottom nav: a dark gray strip lifted off the page by a soft shadow, in both themes ───────── */
+.nest-nav {
+  --nav-bg: #3d3a40;
+  --nav-ink: #f7f2ea;
+  --nav-muted: #c9c2cc;
+  filter: drop-shadow(0 -4px 14px rgba(45, 42, 50, .22)) drop-shadow(0 -1px 2px rgba(45, 42, 50, .12));
+}
+@media (prefers-color-scheme: dark) {
+  .nest-nav { filter: drop-shadow(0 -6px 18px rgba(0, 0, 0, .55)) drop-shadow(0 -1px 2px rgba(0, 0, 0, .4)); }
+}
+.nest-nav .lp-nav { background: var(--nav-bg); border-color: transparent; }
+.nest-nav .lp-nav__tab { color: var(--nav-muted); }
+.nest-nav .lp-nav__tab.is-active { color: var(--nav-ink); }
+.nest-nav .lp-nav__tab.is-active .lp-nav__icon { background: color-mix(in srgb, var(--coral) 34%, var(--nav-bg)); }
+.nest-nav .lp-nav__tab:focus-visible, .nest-nav .lp-nav__action:focus-visible { outline-color: var(--nav-ink); }
+/* The add button sits centred in the strip, clear of its top edge. */
+.nest-nav .lp-nav__action { align-self: center; width: 56px; height: 56px; margin: 0 var(--space-2); }
+
+/* ───────── Stickers: the white die-cut edge drawn under each sticker (StickerArt) ───────── */
+.sk-sil * { fill: #fff !important; stroke: #fff !important; stroke-width: var(--edge) !important; stroke-linejoin: round; stroke-linecap: round; }
+.sk-sil [data-w] { stroke-width: calc(var(--edge) + var(--w)) !important; }

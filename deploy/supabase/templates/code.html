@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Prints stay prints: the email keeps its cream paper in dark mode too. -->
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light only">
+<title>Your __APP_NAME__ code</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light only; }
+  body { margin: 0; padding: 0; background: #fbf6ec; }
+  @media (max-width: 480px) { .page { padding: 32px 16px !important; } .code { font-size: 40px !important; letter-spacing: 8px !important; } }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#fbf6ec;">
+<!-- Preview line in the inbox. -->
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#fbf6ec;">Type it into __APP_NAME__ to sign in. It works for 10 minutes.</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#fbf6ec;">
+  <tr>
+    <td align="center" class="page" style="padding:48px 24px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:420px;">
+
+        <!-- Wordmark: __APP_NAME__ in Fredoka with a small coral tape strip over the N. -->
+        <tr>
+          <td style="padding:0 0 32px 0;">
+            <span style="display:inline-block;position:relative;font-family:'Fredoka','Arial Rounded MT Bold','Helvetica Rounded',Helvetica,Arial,sans-serif;font-weight:600;font-size:28px;line-height:34px;color:#2d2a32;">
+              <span style="display:inline-block;width:30px;height:12px;margin:0 -24px 0 -6px;vertical-align:18px;background:#ff6b4a;opacity:.78;border-radius:2px;transform:rotate(-8deg);"></span>__APP_NAME__
+            </span>
+          </td>
+        </tr>
+
+        <!-- Title and one line in the app's own voice. -->
+        <tr>
+          <td style="font-family:'Fredoka','Arial Rounded MT Bold','Helvetica Rounded',Helvetica,Arial,sans-serif;font-weight:600;font-size:28px;line-height:34px;color:#2d2a32;padding:0 0 8px 0;">
+            Your sign-in code
+          </td>
+        </tr>
+        <tr>
+          <td style="font-family:'Figtree',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:17px;line-height:26px;color:#2d2a32;padding:0 0 32px 0;">
+            Type this into __APP_NAME__ to sign in.
+          </td>
+        </tr>
+
+        <!-- The code, on a polaroid mat held down with washi tape. -->
+        <tr>
+          <td align="center" style="padding:0 0 32px 0;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+              <tr>
+                <td align="center" style="padding:0;line-height:0;font-size:0;">
+                  <span style="display:inline-block;width:96px;height:22px;margin-bottom:-11px;position:relative;z-index:1;border-radius:2px;background-color:#ffefc2;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.55) 0 6px,transparent 6px 12px);opacity:.92;transform:rotate(-3deg);"></span>
+                </td>
+              </tr>
+              <tr>
+                <td align="center" style="background:#ffffff;border-radius:8px;padding:32px 12px 20px 12px;box-shadow:0 1px 0 rgba(45,42,50,.06),0 8px 18px -8px rgba(45,42,50,.28);border:1px solid #efe5d3;">
+                  <div style="background:#dbeaff;border-radius:4px;padding:24px 8px;">
+                    <span class="code" style="font-family:'Fredoka','Arial Rounded MT Bold','Helvetica Rounded',Helvetica,Arial,sans-serif;font-weight:600;font-size:48px;line-height:56px;letter-spacing:12px;color:#2d2a32;white-space:nowrap;">{{ .Token }}</span>
+                  </div>
+                  <div style="font-family:'Figtree',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:600;font-size:12px;line-height:16px;letter-spacing:.6px;text-transform:uppercase;color:#6b6470;padding:14px 0 0 0;">
+                    Works for 10 minutes
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Reassurance, never alarming. -->
+        <tr>
+          <td style="font-family:'Figtree',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:22px;color:#6b6470;padding:0 0 24px 0;border-bottom:1px solid #e4d9c6;">
+            Didn't ask for this? You can ignore this email. Nobody can sign in without the code.
+          </td>
+        </tr>
+        <tr>
+          <td style="font-family:'Figtree',-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;line-height:18px;color:#6b6470;padding:16px 0 0 0;">
+            __APP_NAME__ is a private place for family and friends. Only people with an invite can see it.
+          </td>
+        </tr>
+
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

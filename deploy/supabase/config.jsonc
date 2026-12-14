@@ -1,0 +1,40 @@
+// Production sign-in settings for the hosted Supabase project. This is a template: __PLACEHOLDERS__ are
+// filled from your settings by `node --env-file=.env.production.local scripts/prepare-deploy.mjs`, which
+// writes deploy/out. Push the result with (see SETUP.md):
+//   set -a; . ./.env.production.local; set +a; npx supabase config push --workdir deploy/out --remote=<project ref> --yes
+// Only what's declared here is changed; local dev keeps using ../supabase/config.jsonc.
+{
+  "project_id": "nest",
+  "auth": {
+    "site_url": "__APP_URL__",
+    "additional_redirect_urls": ["__APP_URL__/**", "http://localhost:3000/**"],
+    // Invite only: accounts are created by the server when an invite is claimed.
+    "enable_signup": false,
+    "enable_anonymous_sign_ins": false,
+    // Code checks are limited per IP address (30 per 5 minutes), so guessing a 6-digit code is not practical.
+    "rate_limit": { "email_sent": 60, "token_verifications": 30 },
+    "email": {
+      "enabled": true,
+      "enable_confirmations": false,
+      "otp_length": 6,
+      // Codes expire after 10 minutes, which keeps the window for guessing one short.
+      "otp_expiry": 600,
+      "max_frequency": "30s",
+      "template": {
+        "magic_link": {
+          "subject": "Your __APP_NAME__ code: {{ .Token }}",
+          "content_path": "./supabase/templates/code.html"
+        }
+      },
+      "smtp": {
+        "enabled": true,
+        "host": "__SMTP_HOST__",
+        "port": __SMTP_PORT__,
+        "user": "env(SMTP_USER)",
+        "pass": "env(SMTP_PASS)",
+        "admin_email": "env(SMTP_USER)",
+        "sender_name": "__APP_NAME__"
+      }
+    }
+  }
+}
